@@ -1,37 +1,139 @@
-# The platform as a product: who it is for, what it solves for them, and what it will not do.
-# Owner: the platform team. Read by the design check (rules P1 to P6).
-name: Internal developer platform
+# プラットフォームをプロダクトとして定義する。
+# 誰のために存在するのか、
+# 何を解決し、どのような価値を生み出すのか、
+# そして、何をしないのか。
+
+name: Personal Practice Platform
+
 mission: >-
-  A product team goes from an idea to a safe change in production in one day,
-  without waiting for another team, and an agent can do the routine part of that work inside the same limits.
-owner: platform
-productOwner: Platform product manager (platform team)
+  人が自身の思想、目的、価値観と、それにまつわる
+  経験や成果を日常の中で自然に活用できるようにする。
+  保存、参照、実践、振り返りのサイクルを繰り返し、
+  思想と実践の双方を発展させられるようにする。
+  AIはそのサイクルを支援する。
+
+owner: personal-platform
+productOwner: 本人
 
 users:
-  - id: product-developer
+  - id: practitioner
     kind: human
-    who: Developers in stream-aligned teams such as team-checkout
+    who: 思想や目的を持って創作・仕事・学習などの日々の活動を行う本人
+
     problems:
-      - problem: A new service waits about two weeks for a namespace, a pipeline and DNS, through four tickets.
-        evidence: Ticket history for the last ten new services, read in the first week
-      - problem: Nobody knows which of three deployment pipelines is the supported one.
-        evidence: Interviews with five developers in three teams
-  - id: team-lead
-    kind: human
-    who: Leads of product teams who answer for cost and incidents
-    problems:
-      - problem: They cannot see what their team spends on cloud and on AI tools.
-        evidence: Asked in the quarterly planning review; finance sends one total per month
-  - id: coding-agent
+      - problem: >-
+          思想や価値観を考えても、日々の活動の中で
+          思い出し、活用することが難しい。
+        evidence: >-
+          絵を描こうとした際に、以前考えていた思想や
+          大切にしたいことを取り出せず、
+          どのような思想で描けばよいかわからなくなった。
+          また、何が良いのかわからなくなり、
+          約1年間、絵を描かない時期があった。
+
+      - problem: >-
+          記録や報告のための作業が負担となり、
+          本来の活動に使える時間や意欲が失われる。
+        evidence: >-
+          仕事の報告のためにPCを開き、
+          Excelへ入力することが負担になっている。
+
+    opportunities:
+      - opportunity: >-
+          現在大切にしている価値観や幸せを、
+          日々の活動の中で思い出し、育てていく。
+        evidence: >-
+          現在幸せだと感じていることや価値観を、
+          絵や文章などの活動に生かしたいという
+          本人の意思がある。
+        hypothesis: >-
+          大切にしている価値観や幸せを日常の中で
+          参照できるようにすることで、
+          今ある価値をより深く味わい、
+          活動を豊かにできる可能性がある。
+
+      - opportunity: >-
+          思想、目的、経験、作品を関連づけ、
+          過去の活動を次の活動の文脈として活用する。
+        evidence: >-
+          思想とそれにまつわる経験や作品を
+          一緒に取り出し、再び創作するという
+          サイクルを繰り返したいという構想がある。
+        hypothesis: >-
+          思想、目的、経験、過去の作品を
+          一緒に参照できるようにすることで、
+          新しい実践のきっかけが生まれ、
+          文脈を継続的に育てられる可能性がある。
+
+      - opportunity: >-
+          人との関わり、仕事、学習、宿題などの
+          日々の経験や活動を自身の思想や価値観と結びつけ、
+          そこに新しい意味や可能性を見出す。
+          その過程で、活動に対する見方や
+          自身の思想、価値観も発展させていく。
+        evidence: >-
+          会社の宿題に対して意欲が湧かず、
+          提出作業の負担を減らすための
+          仕組みづくりに取り組んでいる。
+        hypothesis: >-
+          活動と自身の価値観との関係を振り返り、
+          その文脈を蓄積・参照できるようにすることで、
+          活動に対する見方や関わり方が変化し、
+          主体的に取り組める可能性がある。
+
+  - id: reflection-agent
     kind: agent
-    who: Coding agents that open pull requests for product teams, in the IDE and in CI
+    who: 思想の整理、振り返り、実践を支援するAI
+
     problems:
-      - problem: Agents guess how to build and deploy each repo, and get it wrong in different ways.
-        evidence: Review comments on agent pull requests in team-checkout over one month
-      - problem: The only way an agent can act today is with a developer's personal token.
-        evidence: Token audit by the security enabling team
+      - problem: >-
+          本人の思想や目的、それに関連する経験を
+          まとめて参照できる仕組みがない。
+        evidence: >-
+          AIにも保存した情報を見てもらい、
+          実践に活用したいという要望がある。
+
+    opportunities:
+      - opportunity: >-
+          蓄積された文脈を活用して、
+          本人に新しい視点や気づきを提供する。
+        evidence: >-
+          本人がAIとの対話を通じて、
+          思想や経験を発展させたいと考えている。
+        hypothesis: >-
+          思想、目的、経験、成果を関連づけて
+          参照できるようにすることで、
+          本人の文脈に沿った提案や振り返りを
+          支援できる可能性がある。
 
 nonGoals:
-  - Running the product teams' services for them. Teams own and operate what they build.
-  - A portal before the APIs. The portal shows and approves what the APIs and Git already do.
-  - Supporting every tool a team has ever used. One supported path per need; others are on their own.
+  - >-
+      本人に代わって思想、目的、価値観を決定すること。
+
+  - >-
+      思想、目的、価値観を固定し、
+      変化することを妨げること。
+
+  - >-
+      すべての活動を改善や評価の対象とし、
+      実践や記録を強制すること。
+
+  - >-
+      すべての経験や活動に肯定的な意味を
+      見出すことを強制すること。
+
+  - >-
+      本人の価値観や活動のために、
+      他者に不必要な負担を求めること。
+
+  - >-
+      あらゆる活動をプラットフォームの管理対象とし、
+      利用や維持の負担を過度に増やすこと。
+
+  - >-
+      missionとの関係が明確でない機能を
+      増やすこと自体を目的とすること。
+
+  - >-
+      業務上の機密情報や特定可能な情報を
+      蓄積すること。
